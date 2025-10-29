@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8f5f1;
+  --foreground: #2a2421;
+  --color-primary: #6b4eff;
+  --color-accent-1: #f0a64b;
+  --color-accent-2: #7fd1c8;
+  --color-neutral: #2f2a27;
+  --radius-xl: 1.5rem;
+  --elevation-soft: 0 18px 40px rgba(43, 34, 28, 0.12);
+  --glass: rgba(248, 245, 241, 0.75);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  @apply bg-[var(--background)] text-[var(--foreground)] font-sans antialiased;
+  letter-spacing: -0.01em;
+}
+
+main {
+  @apply relative z-0;
+}
+
+@layer utilities {
+  .glass-surface {
+    background: var(--glass);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .card-lift {
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  }
+
+  .card-lift:hover,
+  .card-lift:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: var(--elevation-soft);
+  }
+
+  .tactile-tap:active {
+    transform: translateY(1px) scale(0.995);
+  }
+
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 480ms ease forwards;
+    opacity: 0;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-neutral), var(--color-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
